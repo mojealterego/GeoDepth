@@ -65,3 +65,7 @@ Każda kolejna iteracja ma być zapisana na main wraz z testami i raportami. Wer
 ### v0.17 — fuzja wielopoziomowa DINOv2
 - IMPLEMENTED / TESTED LOCALLY: `omega_geodepth/layer_fusion.py`, eksport kontraktowy warstw 5/8/11, próbkowanie patchy, uczone bramki softmax i zachowanie kanałów RGB/ray. Small 389 / Base 773 kanały wyjściowe. 12 nowych testów, 30/30 izolowanego podzbioru. Raport `reports/v17/layer_fusion.json`.
 - To fuzja wielopoziomowa na tej samej siatce przestrzennej, nie pełna piramida wielorozdzielcza. Integracja z DA3RealCPU i trening wspólnie z GaussianHead, zapis bramek oraz rzeczywisty E2E pozostają OPEN/BLOCKED.
+
+### v0.17 — wspólna głowica fusion/Gaussian
+- IMPLEMENTED / TESTED LOCALLY: `joint_gsdpt.py`, wspólna optymalizacja LayerFusion i GaussianHead (384/768), zgodność z `fit`, checkpoint SafeTensors z pinem rodzica SHA-256 i ścisłym schematem. 8 nowych testów, 38/38 w izolowanym podzbiorze. Raport `reports/v17/joint_gsdpt.json`.
+- Kontrolowane losowe deskryptory i syntetyczne cele z tego samego renderera, osobna kamera holdout; nie wykazano jakości na realnym DA3. Brak pełnej regresji, integracji eksportu wielu warstw w runtime i rzeczywistej kalibracji.
