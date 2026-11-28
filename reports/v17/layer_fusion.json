@@ -1,0 +1,27 @@
+{
+  "base_sha": "31e9b6c278129d0d65faed9aec52c6babf8cc8d0",
+  "source_blobs": {
+    "omega_geodepth/layer_fusion.py": "de356b1d640328f40b0ede4475257df8bf2dd0c9",
+    "tests/test_layer_fusion.py": "036d0ee92198a660113c5eb98766b9a6e8a1a256"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "safetensors": "0.7.0",
+    "OMP_NUM_THREADS": 1
+  },
+  "red": "ModuleNotFoundError: omega_geodepth.layer_fusion",
+  "command": "OMP_NUM_THREADS=1 python -m pytest -q tests/test_layer_fusion.py",
+  "green": "12 passed in 1.59s",
+  "regression_command": "OMP_NUM_THREADS=1 python -m pytest -q tests (isolated subset)",
+  "regression": "30 passed in 1.51s",
+  "compile": "python -m compileall -q omega_geodepth tests (isolated subset), exit 0",
+  "scope": "actual trainable fusion and sampling, simulated native export contract; multi-level features at same spatial scale",
+  "limitations": [
+    "not wired into DA3RealCPU inference",
+    "not integrated into GaussianHead training or checkpoint",
+    "no actual DA3 weights",
+    "full regression blocked by DNS"
+  ]
+}
