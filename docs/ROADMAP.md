@@ -56,3 +56,8 @@ Każda kolejna iteracja ma być zapisana na main wraz z testami i raportami. Wer
 - IMPLEMENTED: opcjonalny eksport warstwy 11 w DA3RealCPU FP32; mapowanie patch 14×14 do próbkowanych obserwacji głębi. Small 389 / Base 773 kanały wejściowe głowicy, limit 504 px i 8 widoków.
 - TESTED LOCALLY: 10 testów helpera i mostu na kontrolowanym module PyTorch; 30/30 testów izolowanego podzbioru. Zmiany w runtime nie zostały uruchomione lokalnie. Raport `reports/v17/da3_features.json`.
 - BLOCKED: rzeczywisty E2E DA3, trening głowicy na natywnych cechach, pełna regresja. Instrukcja `docs/DA3_BACKBONE_PL.md`.
+
+### OMEGA v4 — pakowanie aktywacyjnie kwantyzowanych wag liniowych
+- IMPLEMENTED / TESTED LOCALLY: `da3_quant/packed_v4.py`, format SafeTensors, SHA-256, walidacja układu i zakresu kodów, limit elementów, kanoniczne pakowanie 4/6/8-bitowe bez paddingu wierszy w strumieniu. 12 nowych testów, 18/18 z poprzednią kwantyzacją. Raport `reports/v17/packed_v4.json`.
+- Kodek AQ v2 wydzielony bez zmiany funkcji do `bitpacking.py`; 99 porównań ze wzorcem całkowitoliczbowym. Import całego legacy AQ v2 po refaktoryzacji i pełna regresja nieuruchomione (brak klonu DNS).
+- Benchmark syntetycznej warstwy 256×256: FP32 262144 B, archiwa AQ4 37112 B, AQ6 53496 B, AQ8 69880 B. Dokładny roundtrip już skwantyzowanych wag, nie FP32. Pełny model DA3, kalibracja rzeczywistych aktywacji i natywne kernele nadal OPEN/BLOCKED.

@@ -1,0 +1,50 @@
+{
+  "base_sha": "08d891609f28dc7d4cc16fb08817200a1d93f593",
+  "source_blobs": {
+    "omega_geodepth/da3_quant/bitpacking.py": "a52cdc17b1aa01406fe6d734fa033eabb0abced3",
+    "omega_geodepth/da3_quant/packed_v4.py": "71f3c3c500448fd238509cde275b02f82063ce0c",
+    "tests/test_packed_v4.py": "9e473ae9b82c3304bf60c3dcc1ca0251bac9740b"
+  },
+  "baseline_blobs": {
+    "activation_v4": "7411bad9441565f9e7c7148c1506500a689580aa",
+    "test_activation_quant_v4": "ea89931d5dd7f6c27fdbbe2b0ad6c34897775d0"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "safetensors": "0.7.0",
+    "OMP_NUM_THREADS": 1
+  },
+  "red": "ModuleNotFoundError: omega_geodepth.da3_quant.packed_v4",
+  "green": "9 passed in 1.52s",
+  "regression": "18 passed in 1.46s",
+  "command": "OMP_NUM_THREADS=1 python -m pytest -q tests (isolated subset)",
+  "compile": "python -m compileall -q omega_geodepth tests (isolated subset), exit 0",
+  "codec_reference": "99 cases against independent Python integer little-endian encoding",
+  "benchmark": {
+    "seed": 19,
+    "weight_shape": [
+      256,
+      256
+    ],
+    "activation_shape": [
+      128,
+      256
+    ],
+    "group_size": 64,
+    "fp32_raw_bytes": 262144,
+    "archive_bytes": {
+      "aq4": 37112,
+      "aq6": 53496,
+      "aq8": 69880
+    },
+    "exact_quantized_roundtrip": true
+  },
+  "limitations": [
+    "full clone DNS failure",
+    "legacy module import after refactor not executed locally",
+    "single synthetic linear layer only",
+    "no actual DA3 weights or native low-bit kernel"
+  ]
+}
