@@ -77,3 +77,8 @@ Każda kolejna iteracja ma być zapisana na main wraz z testami i raportami. Wer
 ### OMEGA v4 — zintegrowany pipeline kalibracji i pakowania delta
 - IMPLEMENTED / TESTED LOCALLY: `da3_quant/pipeline_v4.py`, automatyczna eskalacja 4/6/8 bitów lub zachowanie FP32, rozłączne próbki kalibracyjne/walidacyjne, lokalny błąd L2, integralność SafeTensors i fingerprint całego stanu rodzica, ochrona głowic. 7 nowych testów; 17/17 izolowanego podzbioru. Raport `reports/v17/pipeline_v4.json`, instrukcja `docs/AQ_V4_PL.md`.
 - Testy na kontrolowanej sieci PyTorch. Format delta wymaga rodzica, odtwarza FP32, nie stanowi samodzielnego skompresowanego modelu ani natywnego kernela. Realny DA3, metryki głębi, pełny checkpoint i pełna regresja pozostają OPEN/BLOCKED.
+
+### 2026-11-29 — recovery i bramka modeli
+- `scripts/bootstrap_models.py`: przywraca cztery modelowe pliki OMEGA z 44 części i jawnie pobiera oficjalne Small/Base z przypiętych HF revisions (po akceptacji licencji). Integralność: wielopoziomowa Git SHA-1 i SHA-256, atomowe zapisanie, idempotencja, brak domyślnego network fetch.
+- `tests/test_bootstrap_models.py`: **12/12** testów deterministycznych (lokalnie, bez realnego downloadu). Dodatkowy lokalny test przywrócił oryginalne 5 187 384 B OMEGA v0.2 z 15 części i potwierdził SHA-256.
+- Otwarte `BLOCKED`: rzeczywiste bajty 5 checkpointów DA3 na GitHub, zależność od zewnętrznego HF na świeżym klonie; zdalny E2E z modelami i CI jeszcze niezweryfikowane.

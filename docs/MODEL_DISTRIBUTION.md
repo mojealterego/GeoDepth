@@ -18,3 +18,7 @@ omega-geodepth-model-release --root . --publish          # wymaga GEODEPTH_GITHU
 Publikator wymaga wszystkich pięciu plików (810442158 bajtów). Przed jakimkolwiek zapisem sprawdza rozmiary i sumy SHA-256. Tworzy roboczy GitHub Release (draft) na bieżącym SHA `main`, wysyła assety strumieniowo, a następnie porównuje zwrócony przez GitHub digest SHA-256. Dopiero po kompletnej weryfikacji pięciu assetów oraz niezmienionego HEAD publikuje Release. Uruchomiony ponownie rozpoznaje już zweryfikowane zasoby; istniejącego błędnego assetu nie nadpisuje.
 
 **Zakres dowodów:** testy offline potwierdzają kontrakty walidacji i automat stanów w stubie API. Nie potwierdzają rzeczywistego uploadu; rzeczywiste wagi nadal nie są na GitHub. Nie umieszczać tokenu w poleceniach, logach, manifestach ani commitach.
+
+## Praktyczne odblokowanie agentów (2026-11-29)
+
+Dodano `scripts/bootstrap_models.py` oraz 12 izolowanych testów. Jedna komenda przywraca cztery historyczne modele OMEGA z istniejących części i pobiera oficjalne Small/Base z przypiętych rewizji HF. Dokumentacja: [MODEL_BOOTSTRAP.md](MODEL_BOOTSTRAP.md). Uwaga: to automatyczne *odtwarzanie*, a nie zapis brakujących pięciu checkpointów w Git; ich publikacja pozostaje BLOCKED.

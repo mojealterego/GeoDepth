@@ -20,3 +20,14 @@ Licencje: NOTICE.md; DA3 i quality_v1 Apache-2.0. Nie nadano nowej licencji resz
 
 ## Dystrybucja modeli
 Oryginalne wagi i eksporty TorchScript OMEGA v0.1/v0.2 są już zapisane w repozytorium w numerowanych częściach. Zobacz [status dystrybucji](docs/MODEL_DISTRIBUTION.md) i [manifest](models/repository_inventory.json). Pięć dużych checkpointów DA3 nadal oczekuje na transfer pełnych bajtów.
+
+## Odtworzenie modeli na świeżym checkout
+
+Na gałęzi `main` znajduje się [zweryfikowany bootstrap modeli](docs/MODEL_BOOTSTRAP.md). Dla agenta z dostępem do internetu:
+
+```bash
+python -m pip install 'huggingface_hub>=0.30,<2'
+python scripts/bootstrap_models.py --only all --allow-network --accept-license
+```
+
+Program scala cztery historyczne checkpointy z Git i pobiera oryginalne DA3 Small/Base z przypiętych rewizji oraz sprawdza SHA-256. **Dużych checkpointów DA3 nadal nie ma jako bajtów w Git**; powyższe polecenie usuwa blokadę uruchomienia dla agenta z siecią. Profile FP16/AQ4/AQ6 nadal wymagają osobnej dystrybucji.
