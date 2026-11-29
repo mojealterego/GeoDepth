@@ -1,0 +1,25 @@
+{
+  "base_sha": "a7fc6f5d5974be1b9b6d4753d07b64f39771bd94",
+  "source_blobs": {
+    "omega_geodepth/da3_quant/calibration_v4.py": "068d0ba248266798de2dd291f05a5faafba9ed3f",
+    "tests/test_calibration_v4.py": "faf39c74740d01a054dc87bc2c8afc6e0bdea50f"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "safetensors": "0.7.0",
+    "OMP_NUM_THREADS": 1
+  },
+  "command": "OMP_NUM_THREADS=1 python -m pytest -q tests/test_calibration_v4.py",
+  "red": "ModuleNotFoundError: omega_geodepth.da3_quant.calibration_v4",
+  "second_red": "2 failed, 8 passed (nested protected weights and keyword inputs)",
+  "green": "10 passed in 1.16s",
+  "scope": "real PyTorch linear modules in a small test network, not pretrained DA3",
+  "limitations": [
+    "full clone DNS failure",
+    "exclusive CPU FP32 eval model required",
+    "sampling is deterministic but not statistically uniform",
+    "budget bounds retained samples, not total model working memory"
+  ]
+}

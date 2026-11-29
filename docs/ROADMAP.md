@@ -69,3 +69,7 @@ Każda kolejna iteracja ma być zapisana na main wraz z testami i raportami. Wer
 ### v0.17 — wspólna głowica fusion/Gaussian
 - IMPLEMENTED / TESTED LOCALLY: `joint_gsdpt.py`, wspólna optymalizacja LayerFusion i GaussianHead (384/768), zgodność z `fit`, checkpoint SafeTensors z pinem rodzica SHA-256 i ścisłym schematem. 8 nowych testów, 38/38 w izolowanym podzbiorze. Raport `reports/v17/joint_gsdpt.json`.
 - Kontrolowane losowe deskryptory i syntetyczne cele z tego samego renderera, osobna kamera holdout; nie wykazano jakości na realnym DA3. Brak pełnej regresji, integracji eksportu wielu warstw w runtime i rzeczywistej kalibracji.
+
+### OMEGA v4 — automatyczny kolektor aktywacji
+- IMPLEMENTED / TESTED LOCALLY: `da3_quant/calibration_v4.py`, hooki wejść warstw liniowych backbone, deterministyczne próbkowanie, limit pamięci próbek i liczby batchy, ochrona modułów geometrycznych i aliasów parametrów/buforów. 10 testów CPU, raport `reports/v17/calibration_v4.json`.
+- Rzeczywiste aktywacje oryginalnych DA3 Small/Base nadal BLOCKED. Wymagany wyłączny dostęp do sieci CPU FP32 eval i zaufane dane wejściowe.
