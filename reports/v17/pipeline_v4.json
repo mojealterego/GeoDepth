@@ -1,0 +1,84 @@
+{
+  "base_sha": "565b8e71e9343646eb1478b6065b5633636b4620",
+  "source_blobs": {
+    "omega_geodepth/da3_quant/pipeline_v4.py": "5005b5431d44cdb0583287a2b1939312203469a3",
+    "tests/test_pipeline_v4.py": "b95e84a11cb007802d6c15b0654d8f11206c0dad"
+  },
+  "dependency_blobs": {
+    "calibration_v4": "068d0ba248266798de2dd291f05a5faafba9ed3f",
+    "activation_v4": "7411bad9441565f9e7c7148c1506500a689580aa",
+    "bitpacking": "a52cdc17b1aa01406fe6d734fa033eabb0abced3",
+    "packed_v4": "71f3c3c500448fd238509cde275b02f82063ce0c"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "safetensors": "0.7.0",
+    "OMP_NUM_THREADS": 1
+  },
+  "red": "ModuleNotFoundError: omega_geodepth.da3_quant.pipeline_v4",
+  "green_command": "OMP_NUM_THREADS=1 python -m pytest -q tests/test_pipeline_v4.py",
+  "green": "7 passed in 1.25s",
+  "regression_command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests",
+  "regression": "17 passed in 1.25s (isolated 2 test files)",
+  "compile": "python -m compileall -q omega_geodepth tests (subset)",
+  "benchmark": {
+    "seed": 31,
+    "original_eligible_weight_bytes": 32768,
+    "calibration_rows": 32,
+    "validation_rows": 32,
+    "results": [
+      {
+        "threshold": 0.2,
+        "bits": 4,
+        "archive_bytes": 5416,
+        "max_layer_error": 0.0632591233789704,
+        "output_errors": [
+          0.05736122652888298,
+          0.05602685362100601
+        ]
+      },
+      {
+        "threshold": 0.05,
+        "bits": 6,
+        "archive_bytes": 7464,
+        "max_layer_error": 0.015494891458261517,
+        "output_errors": [
+          0.011493673548102379,
+          0.014715253375470638
+        ]
+      },
+      {
+        "threshold": 0.01,
+        "bits": 8,
+        "archive_bytes": 9512,
+        "max_layer_error": 0.003826547139733902,
+        "output_errors": [
+          0.003768667345866561,
+          0.003357250476256013
+        ]
+      },
+      {
+        "threshold": 0,
+        "bits": 32,
+        "archive_bytes": 176,
+        "max_layer_error": 0,
+        "output_errors": [
+          0,
+          0
+        ],
+        "note": "all FP32 retained in parent, no compressed weights"
+      }
+    ]
+  },
+  "scope": "actual CPU PyTorch toy network with two 64x64 linear layers and protected camera/depth heads; no original DA3 weights",
+  "limitations": [
+    "delta requires exact original parent, not a standalone model",
+    "full repository clone DNS failure",
+    "layer-local gate does not guarantee full network or depth accuracy",
+    "validation samples must originate from disjoint scenes; exact equality check is not a general leak detector",
+    "no native low-bit kernel; restored FP32 weights",
+    "benchmark measures output relative L2, not depth accuracy"
+  ]
+}

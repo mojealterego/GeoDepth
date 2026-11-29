@@ -73,3 +73,7 @@ Każda kolejna iteracja ma być zapisana na main wraz z testami i raportami. Wer
 ### OMEGA v4 — automatyczny kolektor aktywacji
 - IMPLEMENTED / TESTED LOCALLY: `da3_quant/calibration_v4.py`, hooki wejść warstw liniowych backbone, deterministyczne próbkowanie, limit pamięci próbek i liczby batchy, ochrona modułów geometrycznych i aliasów parametrów/buforów. 10 testów CPU, raport `reports/v17/calibration_v4.json`.
 - Rzeczywiste aktywacje oryginalnych DA3 Small/Base nadal BLOCKED. Wymagany wyłączny dostęp do sieci CPU FP32 eval i zaufane dane wejściowe.
+
+### OMEGA v4 — zintegrowany pipeline kalibracji i pakowania delta
+- IMPLEMENTED / TESTED LOCALLY: `da3_quant/pipeline_v4.py`, automatyczna eskalacja 4/6/8 bitów lub zachowanie FP32, rozłączne próbki kalibracyjne/walidacyjne, lokalny błąd L2, integralność SafeTensors i fingerprint całego stanu rodzica, ochrona głowic. 7 nowych testów; 17/17 izolowanego podzbioru. Raport `reports/v17/pipeline_v4.json`, instrukcja `docs/AQ_V4_PL.md`.
+- Testy na kontrolowanej sieci PyTorch. Format delta wymaga rodzica, odtwarza FP32, nie stanowi samodzielnego skompresowanego modelu ani natywnego kernela. Realny DA3, metryki głębi, pełny checkpoint i pełna regresja pozostają OPEN/BLOCKED.
