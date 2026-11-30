@@ -82,3 +82,7 @@ Każda kolejna iteracja ma być zapisana na main wraz z testami i raportami. Wer
 - `scripts/bootstrap_models.py`: przywraca cztery modelowe pliki OMEGA z 44 części i jawnie pobiera oficjalne Small/Base z przypiętych HF revisions (po akceptacji licencji). Integralność: wielopoziomowa Git SHA-1 i SHA-256, atomowe zapisanie, idempotencja, brak domyślnego network fetch.
 - `tests/test_bootstrap_models.py`: **12/12** testów deterministycznych (lokalnie, bez realnego downloadu). Dodatkowy lokalny test przywrócił oryginalne 5 187 384 B OMEGA v0.2 z 15 części i potwierdził SHA-256.
 - Otwarte `BLOCKED`: rzeczywiste bajty 5 checkpointów DA3 na GitHub, zależność od zewnętrznego HF na świeżym klonie; zdalny E2E z modelami i CI jeszcze niezweryfikowane.
+
+### OMEGA v4 — samodzielny format transportowy wag
+- [x] Implementacja i testy podetapu formatu: `da3_quant/standalone_v4.py`, konwersja zweryfikowanej delty do pełnego stanu, odtworzenie bez oryginalnych wartości wag, ścisła walidacja kluczy/dtype/shape oraz ochrony i aliasów. 13/13 testów CPU; naprawiono odrzucanie nieobsługiwanych współdzielonych widoków już przy budowie. Raport `reports/v17/standalone_v4.json`, instrukcja `docs/AQ_V4_STANDALONE_PL.md`.
+- Benchmark kontrolowanej sieci: 34264 B FP32 SafeTensors, 6768 B pełne AQ v4, odtworzenie bitowo zgodne z deltą. Nie jest to pełny checkpoint DA3 ani natywny runtime. Rzeczywista walidacja Small/Base, E2E NVS oraz pełna regresja nadal otwarte; v0.17 niezamknięty.

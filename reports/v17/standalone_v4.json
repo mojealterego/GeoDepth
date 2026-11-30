@@ -1,0 +1,45 @@
+{
+  "base_sha": "9188f2405580d310593659468e0ad08c28b2fa9b",
+  "source_blobs": {
+    "omega_geodepth/da3_quant/standalone_v4.py": "0ef649884125f84e1aa0f2a1dcc099d8c5601160",
+    "tests/test_standalone_v4.py": "d25b902852e2321eacd62f046453825efcb1480b"
+  },
+  "dependency_blobs": {
+    "activation_v4": "7411bad9441565f9e7c7148c1506500a689580aa",
+    "bitpacking": "a52cdc17b1aa01406fe6d734fa033eabb0abced3",
+    "calibration_v4": "068d0ba248266798de2dd291f05a5faafba9ed3f",
+    "packed_v4": "71f3c3c500448fd238509cde275b02f82063ce0c",
+    "pipeline_v4": "5005b5431d44cdb0583287a2b1939312203469a3"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "safetensors": "0.7.0",
+    "pytest": "9.0.2"
+  },
+  "red": "ModuleNotFoundError: omega_geodepth.da3_quant.standalone_v4",
+  "alias_red": "1 failed, 12 passed: unsupported shared view accepted during build",
+  "green_command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests",
+  "green": "13 passed in 1.20s (isolated 1 test file, five exact dependency blobs)",
+  "compile": "python -m compileall -q omega_geodepth tests, no errors",
+  "benchmark": {
+    "seed": 21,
+    "fp32_archive_bytes": 34264,
+    "fp32_raw_bytes": 33800,
+    "standalone_bytes": 6768,
+    "delta_bytes": 5416,
+    "sha256": "3eb6212099f35457b3c5b9bbac65cf90f2fc46bd64f0378054dc2d1c6365ad8f",
+    "exact_against_delta": true,
+    "finite_forward": true
+  },
+  "scope": "real PyTorch small CPU network, standalone full state restored into independently initialized same architecture",
+  "limitations": [
+    "DNS git clone unavailable",
+    "full regression not run",
+    "original DA3 checkpoint and pinned source not locally available",
+    "trusted architecture and archive digest required; parent metadata is not authenticity proof",
+    "identical shared storage aliases supported; differing shared views rejected",
+    "in-memory format, no native low-bit inference or phone memory measurements"
+  ]
+}
